@@ -1,0 +1,15 @@
+/build/
+/cmake-build-*/
+/dist/
+/out/
+/.vs/
+/AGENTS.md
+/docs/
+/reaper-tray.ahk
+/config.json
+/config.json.bak
+/hidden_state.json
+/portable.flag
+/logs/
+*.user
+*.pdb
