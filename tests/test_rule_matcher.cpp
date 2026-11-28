@@ -38,7 +38,7 @@ TRAYNEST_TEST(RuleMatcherSpecificityOrdering) {
   facts.exeName = L"reaper.exe";
   facts.exeFullPath = L"C:\\Program Files\\REAPER (x64)\\reaper.exe";
   facts.windowClass = L"REAPERwnd";
-  facts.title = L"Example Project - REAPER";
+  facts.title = L"Example Main - REAPER";
 
   const auto hit = matcher.Match(facts);
   TRAYNEST_ASSERT(hit);
