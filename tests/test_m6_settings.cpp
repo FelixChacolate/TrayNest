@@ -203,13 +203,17 @@ TRAYNEST_TEST(M6SettingsCaptionMinimizeAndTrayRestore) {
   PROCESS_INFORMATION guard{};
   TRAYNEST_ASSERT(Spawn(Exe(L"TrayNest.exe"), L"", &guard));
   HWND settings = nullptr;
-  for (int i = 0; i < 40 && settings == nullptr; ++i) {
+  for (int i = 0; i < 40; ++i) {
     Sleep(100);
     settings = FindWindowW(L"TrayNestSettingsWindow", L"TrayNest");
+    if (settings != nullptr && IsWindowVisible(settings)) {
+      break;
+    }
   }
-  TRAYNEST_ASSERT(settings != nullptr);
+  TRAYNEST_ASSERT(settings != nullptr && IsWindowVisible(settings));
   wchar_t languageLabel[64]{};
-  GetWindowTextW(GetDlgItem(settings, 3006), languageLabel, 64);
+  SendMessageW(GetDlgItem(settings, 3006), WM_GETTEXT, std::size(languageLabel),
+               reinterpret_cast<LPARAM>(languageLabel));
   TRAYNEST_ASSERT(std::wstring(languageLabel) == L"Langue / Language");
   SendMessageW(settings, WM_SYSCOMMAND, SC_MAXIMIZE, 0);
   TRAYNEST_ASSERT(IsZoomed(settings));
